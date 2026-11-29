@@ -5,7 +5,7 @@ description = "Static analyzer for Oracle SQLPlus compatibility"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "pytest>=9.0.2",
+    "pytest>=9.2.0",
 ]
 
 [project.scripts]
