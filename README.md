@@ -28,7 +28,7 @@ sqlplus-checker <PFAD> [OPTIONEN]
 
 | Argument | Beschreibung |
 | --- | --- |
-| `PFAD` | Datei oder Verzeichnis — Verzeichnisse werden rekursiv durchsucht |
+| `PFAD` | Datei oder Verzeichnis, Verzeichnisse werden rekursiv durchsucht |
 
 ### Optionen
 
@@ -94,7 +94,9 @@ fi
 
 ## Geprüfte Regeln
 
-### Fehler (ERROR) — blockieren das Deployment
+Die Tabellen fassen die Regeln kurz zusammen. Details zu jeder Regel, zum SQL*Plus-Hintergrund und zu den Beispieldateien unter `scripts/bad/` und `scripts/good/` stehen in [scripts/regeln.md](scripts/regeln.md).
+
+### Fehler (ERROR), die das Deployment blockieren
 
 | Regel | Beschreibung |
 | --- | --- |
@@ -105,7 +107,7 @@ fi
 | Fehlendes `;` bei SQL-Statements | `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `ALTER`, `CREATE TABLE` usw. müssen mit `;` enden |
 | `&` ohne `SET DEFINE OFF` | SQLPlus fragt sonst interaktiv nach dem Substitutionswert |
 
-### Warnungen (WARNING) — sollten vor dem Deployment behoben werden
+### Warnungen (WARNING), die vor dem Deployment behoben werden sollten
 
 | Regel | Beschreibung |
 | --- | --- |
@@ -116,7 +118,7 @@ fi
 | Fehlendes `SPOOL` | Kein Log-File für den Betrieb |
 | Fehlendes `EXIT;` | SQLPlus gibt die Shell-Kontrolle nicht zurück |
 | DML ohne `COMMIT`/`ROLLBACK` | `INSERT`/`UPDATE`/`DELETE`/`MERGE` ohne abschließende Transaktion |
-| Absoluter Pfad in `@`-Aufruf | Absolute Pfade sind umgebungsabhängig — relative Pfade verwenden |
+| Absoluter Pfad in `@`-Aufruf | Absolute Pfade sind umgebungsabhängig, relative Pfade verwenden |
 | Nicht-ASCII in Kommentaren | Umlaute können bei NLS_LANG-Mismatch zwischen Client und Server Probleme verursachen |
 | Reserviertes Keyword als Alias | Oracle-Keywords (z. B. `DATE`, `TABLE`) unquotiert nach `AS` |
 
@@ -143,7 +145,7 @@ EXIT;
 
 ## Ergänzende Syntaxprüfung mit SQLcl
 
-`sqlplus-checker` prüft statisch ohne Datenbankverbindung — SQLcl kennt hingegen
+`sqlplus-checker` prüft statisch ohne Datenbankverbindung. SQLcl kennt hingegen
 den vollständigen Oracle-SQL/PL/SQL-Parser und findet echte Syntaxfehler, die
 kein statisches Tool erkennen kann.
 
@@ -156,8 +158,8 @@ kein statisches Tool erkennen kann.
 
 ### SQLcl-Prüfung per Docker
 
-SQLcl steht als offizielles Oracle Docker-Image zur Verfügung — keine lokale
-Installation nötig. Das folgende Kommando prüft **alle SQL-Dateien rekursiv**
+SQLcl steht als offizielles Oracle Docker-Image zur Verfügung, eine lokale
+Installation ist nicht nötig. Das folgende Kommando prüft **alle SQL-Dateien rekursiv**
 im angegebenen Verzeichnis:
 
 ```bash
@@ -196,7 +198,7 @@ ORACLE_RESTDATA_PWD=geheim docker run --rm \
 
 | Option / Befehl | Bedeutung |
 | --- | --- |
-| `-S` | Silent-Modus — keine Verbindungsbanner |
+| `-S` | Silent-Modus ohne Verbindungsbanner |
 | `-noupdates` | Deaktiviert automatische Update-Prüfung |
 | `restdata/$PWD@gmk:1521/XEPDB1` | Verbindung zur Oracle-Datenbank (kompiliert PL/SQL wirklich) |
 | `WHENEVER SQLERROR EXIT FAILURE` | Bricht bei erstem Fehler ab, Exit-Code 1 |
