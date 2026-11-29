@@ -120,7 +120,7 @@ Der Checker sucht eine Zeile, die mit `WHENEVER SQLERROR EXIT` beginnt. Was dana
 
 Ohne diese Einstellung setzt SQL*Plus ein Skript nach einem SQL-Fehler mit dem nächsten Befehl fort und beendet sich am Ende mit Exit-Code 0. Eine Deployment-Kette erfährt dann nicht, dass ein Schritt fehlgeschlagen ist. Mit `WHENEVER SQLERROR EXIT FAILURE` bricht SQL*Plus beim ersten Fehler ab und liefert einen Exit-Code ungleich 0.
 
-Das Negativbeispiel ist `scripts/bad/bad_missing_whenever.sql`. Der Kommentar in dieser Datei spricht von `ERROR`, der Checker meldet den Fall aber als `WARNING`.
+Das Negativbeispiel ist `scripts/bad/bad_missing_whenever.sql`.
 
 ### 10. Fehlendes SET DEFINE OFF
 

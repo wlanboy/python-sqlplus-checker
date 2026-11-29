@@ -4,7 +4,7 @@
 Checks SQL scripts for issues that prevent successful execution in SQLPlus
 even though they may work fine in SQL Developer or Toad.
 
-Rules source: rules.md
+Rules source: scripts/regeln.md
 """
 
 from __future__ import annotations

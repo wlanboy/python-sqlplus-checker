@@ -1,4 +1,4 @@
-"""Pytest suite for sqlplus-checker — covers all rules from rules.md."""
+"""Pytest suite for sqlplus-checker — covers all rules from scripts/regeln.md."""
 
 from __future__ import annotations
 
